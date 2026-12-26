@@ -44,6 +44,7 @@ app/
 │   ├── [slug]/              # kvart kapittel, med eige delingsbilete
 │   └── page.tsx             # oversikt over alle kapitla
 ├── dikt-og-tekstar/         # prologar, rim og minneord
+│   └── tema/[slug]/         # dikt samla etter tema, til dømes jul
 ├── kart/                    # kart frå 1771
 ├── om-oss/                  # om Magnor Midtun
 ├── archive.ts               # les arkivteksten frå content/archive/

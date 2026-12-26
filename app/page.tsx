@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AuthorSection } from "./components/AuthorSection";
+import { EivindvikSection } from "./components/EivindvikSection";
 import { Footer } from "./components/Footer";
 import { HomeHero } from "./components/HomeHero";
 import { JsonLd } from "./components/JsonLd";
@@ -10,8 +11,10 @@ import {
   author,
   authorIntro,
   hero,
+  homeTitle,
   kors,
   korsIntro,
+  omEivindvik,
   siteDescription,
   siteName,
   siteUrl,
@@ -21,9 +24,10 @@ import {
 } from "./content";
 
 export const metadata: Metadata = {
+  title: { absolute: `${homeTitle} | ${siteName}` },
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteName} | Lokalhistorisk arkiv`,
+    title: `${homeTitle} | ${siteName}`,
     description: siteDescription,
     siteName,
     locale: "nn_NO",
@@ -57,6 +61,7 @@ export default function HomePage() {
       />
       <main>
         <HomeHero {...hero} />
+        <EivindvikSection {...omEivindvik} />
         <TusenaarsstadSection {...tusenaarsstad} />
         <KorsSection {...korsIntro} kors={kors} />
         <TemaSection {...utforsk} temaer={temaer} />

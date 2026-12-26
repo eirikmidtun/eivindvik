@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { type Dikt, type WrittenWorkGroup, getWrittenWork, getWrittenWorkGroups } from "../../archive";
 import { ArrowIcon } from "../../components/ArrowIcon";
 import { JsonLd } from "../../components/JsonLd";
-import { author, siteName, siteUrl } from "../../content";
+import { author, getDiktTema, siteName, siteUrl } from "../../content";
 
 export const dynamicParams = false;
 
@@ -19,14 +19,19 @@ async function findWork(slug: string) {
   return found;
 }
 
+// What the piece is: the theme says it more exactly than the collection does.
+function labelWork(work: Dikt, group: WrittenWorkGroup) {
+  return getDiktTema(work.id)?.works[work.id] ?? group.label;
+}
+
 function titleWork(work: Dikt, group: WrittenWorkGroup) {
-  return `${work.title}, ${group.label} av ${author}`;
+  return `${work.title}, ${labelWork(work, group)} av ${author}`;
 }
 
 // The opening lines, cut at a word so the whole description stays under 160 characters.
 function describeWork(work: Dikt, group: WrittenWorkGroup) {
-  const label = group.label.charAt(0).toUpperCase() + group.label.slice(1);
-  const intro = `${label} av ${author} i samlinga ${siteName}: «`;
+  const label = labelWork(work, group);
+  const intro = `${label.charAt(0).toUpperCase()}${label.slice(1)} av ${author} i samlinga ${siteName}: «`;
   const excerpt = work.lines.join(" / ");
   const room = 156 - intro.length;
   if (excerpt.length <= room) return `${intro}${excerpt}»`;
@@ -58,6 +63,7 @@ export default async function WrittenWorkPage({ params }: PageProps<"/dikt-og-te
   const previous = group.items[index - 1];
   const next = group.items[index + 1];
   const unit = group.id === "rim" ? "rim" : "tekst";
+  const tema = getDiktTema(work.id);
 
   return (
     <>
@@ -115,6 +121,11 @@ export default async function WrittenWorkPage({ params }: PageProps<"/dikt-og-te
           <p key={lineIndex}>{line}</p>
         ))}
       </article>
+      {tema && (
+        <p className="written-work-tema">
+          Sjå òg: <Link href={`/dikt-og-tekstar/tema/${tema.slug}`}>{tema.title}</Link>
+        </p>
+      )}
       <nav className="written-work-pager" aria-label="Bla i samlinga">
         {previous ? (
           <Link href={`/dikt-og-tekstar/${previous.id}`}>

@@ -35,6 +35,12 @@ også navne- og strukturreglene i `webarkitektur`.
 - Next.js slår sammen metadata grunt. Når en side setter `openGraph`, må den ta
   med `siteName` og `locale: "nn_NO"` på nytt.
 - Sidetitler er korte innholdsnavn uten nettstedsnavn. Malen legger det til.
+- Sier ikke kapitteltittelen alene hva siden handler om, setter du `searchTitle` i
+  `content.ts`. Bruk navnet folk faktisk søker på («Eivindvik kyrkje (Gulen
+  kyrkje)»), og sørg for at det også står i synlig tekst på siden.
+- Dikt som hører til et tema, får betegnelsen sin («juledikt») fra `diktTemaer`.
+  Et dikt hører til høyst ett tema. Lag bare en ny temaside når den samler nok
+  dikt til å være nyttig å lese.
 - Beskrivelser er 110–160 tegn på nynorsk og skal beskrive innholdet på siden.
   Har siden ikke et egnet tekstavsnitt, bruker du en skrevet reserve slik
   `describeKapittel` i `app/kapittel/[slug]/page.tsx` gjør.

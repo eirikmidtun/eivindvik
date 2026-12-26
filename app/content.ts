@@ -1,6 +1,7 @@
 export const siteUrl = "https://www.eivindvik-for-og-no.no";
 export const siteName = "Eivindvik før og no";
 export const author = "Magnor Midtun";
+export const homeTitle = "Eivindvik i Gulen – historia om bygda";
 export const siteDescription =
   "Lokalhistorisk arkiv om Eivindvik og Gulen: Gulatinget, steinkrossane, Gulen kyrkje, kongevitjingar og minne frå bygda, skrive av Magnor Midtun.";
 
@@ -16,12 +17,23 @@ export type NavLink = {
   label: string;
 };
 
+// Short editorial introduction above a chapter, set apart from the archive text.
+export type KapittelSummary = {
+  title: string;
+  text: string;
+  links: NavLink[];
+};
+
 export type Kapittel = {
   number: number;
   title: string;
   slug: string;
+  // Page title in search results, when the chapter title doesn't say what the
+  // page is about on its own. The h1 keeps the chapter title.
+  searchTitle?: string;
   // Meta description for the chapter page, 110–160 characters.
   description?: string;
+  summary?: KapittelSummary;
   // Set when the chapter is read on another page instead of /kapittel/[slug].
   movedTo?: NavLink;
 };
@@ -55,6 +67,7 @@ export const temaer: Tema[] = [
         number: 1,
         title: "Innleiing",
         slug: "innleiing",
+        searchTitle: "Innleiing – lokalhistorie frå Eivindvik",
         description:
           "Magnor Midtun fortel kvifor han tok til å skrive ned segner, tradisjonar og hendingar frå Eivindvik, med gamle bilete av bygda og Midtunvågen.",
       },
@@ -62,6 +75,7 @@ export const temaer: Tema[] = [
         number: 2,
         title: "Namnet",
         slug: "namnet",
+        searchTitle: "Namnet Eivindvik – opphav og skrivemåtar",
         description:
           "Kvar kjem namnet Eivindvik frå? Om skrivemåtar frå Øyuindarviik til Evenvik, og tolkingar som vika i ly av øyar og sletta der dei gjorde eiden.",
       },
@@ -69,6 +83,7 @@ export const temaer: Tema[] = [
         number: 3,
         title: "Steinkrossane",
         slug: "steinkrossane",
+        searchTitle: "Steinkrossane i Eivindvik",
         description:
           "Om dei to steinkrossane i Eivindvik, Olavskrossen ved kyrkjegardsporten og krossen i Krossteigen, og segnene om Olav den heilage som reiste dei.",
       },
@@ -76,6 +91,7 @@ export const temaer: Tema[] = [
         number: 4,
         title: "Døypefonten i kyrkja",
         slug: "doeypefonten",
+        searchTitle: "Døypefonten i Gulen kyrkje",
         description:
           "Segna om døypefonten av stein som Olav den heilage let hogge då sygnene spente døypefatet or hendene på bispen, og kvar steinen har stått sidan.",
       },
@@ -83,6 +99,7 @@ export const temaer: Tema[] = [
         number: 5,
         title: "Olavskjelda i Krossteigen",
         slug: "olavskjelda",
+        searchTitle: "Olavskjelda i Eivindvik",
         description:
           "Om den heilage kjelda under krossen i Krossteigen, offerlunden på prestemyra og kva prost Dahl og biskop Neumann skreiv om staden i 1824.",
       },
@@ -97,8 +114,18 @@ export const temaer: Tema[] = [
         number: 7,
         title: "Gulen kyrkje",
         slug: "gulen-kyrkje",
+        searchTitle: "Eivindvik kyrkje (Gulen kyrkje)",
         description:
-          "Soga om Gulen kyrkje og det gamle Eivindvik prestegjeld, frå gamlekyrkja til inventar, kyrkjeklokker, altartavla og det nye orgelet.",
+          "Soga om Eivindvik kyrkje, som òg heiter Gulen kyrkje: gamlekyrkja, kyrkja frå 1863, inventar, kyrkjeklokker, altartavla og det nye orgelet.",
+        summary: {
+          title: "Kort om kyrkja",
+          text: "Eivindvik kyrkje, som òg heiter Gulen kyrkje, er ei langkyrkje i Eivindvik i Gulen. Ho vart vigsla 13. desember 1863 og står på same tomta som gamlekyrkja. Byggmeister var Ole Syslak frå Lindås. Ei kyrkje i Eivindvik er nemnd skriftleg alt i 1327. Inne i kyrkja står døypefonten av stein som segna knyter til Olav den heilage, og ved kyrkjegardsporten står Olavskrossen. Under kan du lese heile soga slik Magnor Midtun skreiv ho.",
+          links: [
+            { href: "/kapittel/doeypefonten", label: "Døypefonten i kyrkja" },
+            { href: "/kapittel/steinkrossane", label: "Steinkrossane i Eivindvik" },
+            { href: "/kapittel/prost-dahl", label: "Prost Dahl" },
+          ],
+        },
       },
     ],
   },
@@ -133,6 +160,7 @@ export const temaer: Tema[] = [
         number: 10,
         title: "Dampskipsstoppestaden",
         slug: "dampskipsstoppestaden",
+        searchTitle: "Dampskipsstoppestaden i Eivindvik",
         description:
           "Eivindvik som stoggestad for dampskipa, med stor trafikk ved kaiane, nye rutesamband og prøveturen med snøggbåten Fjordprins i 1987.",
       },
@@ -140,6 +168,7 @@ export const temaer: Tema[] = [
         number: 11,
         title: "Kongevitjingar",
         slug: "kongevitjingar",
+        searchTitle: "Kongevitjingar i Eivindvik",
         description:
           "Kongar som har vitja Eivindvik, frå Christian V som åt middag her i 1685 til kong Håkon VII som gjekk i land på Sandalskaien i 1936.",
       },
@@ -147,6 +176,7 @@ export const temaer: Tema[] = [
         number: 12,
         title: "Andre vitjingar",
         slug: "andre-vitjingar",
+        searchTitle: "Kjende gjester i Eivindvik",
         description:
           "Kjende gjester i Eivindvik: Henrik Wergeland, Ivar Aasen, P. Chr. Asbjørnsen, Shetlandsfararane, Berge Viking, skuleskipet Sørlandet og Ragnar Thorseth.",
       },
@@ -161,6 +191,7 @@ export const temaer: Tema[] = [
         number: 14,
         title: "Andre hendingar",
         slug: "andre-hendingar",
+        searchTitle: "Hendingar i Eivindvik på 1900-talet",
         description:
           "Ungdomslaget fekk eige forsamlingshus i 1933, og bygda fekk songarstemne, Gulatingsstemner, elektrisitet, raset i Neverdal og vegfesten i 1966.",
       },
@@ -183,6 +214,7 @@ export const temaer: Tema[] = [
         number: 15,
         title: "Livet i bygda",
         slug: "livet-i-bygda",
+        searchTitle: "Livet i Eivindvik i gamle dagar",
         description:
           "Kvardag og fest i Eivindvik: lag og foreiningar, stølar, sommararbeid, korn og mjøl, nye reiskap, livet på gardane og korleis ungane hadde det.",
       },
@@ -190,6 +222,7 @@ export const temaer: Tema[] = [
         number: 16,
         title: "Minne frå krigen 1940–45",
         slug: "krigen",
+        searchTitle: "Eivindvik under krigen 1940–45",
         description:
           "Magnor Midtun sine minne frå krigsåra 1940 til 1945 i Eivindvik, med tyske rassiar og båtar i vika og flykampar over fjella.",
       },
@@ -197,6 +230,7 @@ export const temaer: Tema[] = [
         number: 17,
         title: "Gamle skikkar",
         slug: "gamle-skikkar",
+        searchTitle: "Gamle skikkar i Eivindvik",
         description:
           "Gamle skikkar i Eivindvik: bearlag, gravferd, bryllaup, fødslar og dåp, konfirmasjon og andre tradisjonar som er i ferd med å gå i gløymeboka.",
       },
@@ -204,6 +238,7 @@ export const temaer: Tema[] = [
         number: 18,
         title: "Gamal julefeiring",
         slug: "gamal-julefeiring",
+        searchTitle: "Gamal julefeiring i Eivindvik",
         description:
           "Korleis jula vart feira i Eivindvik i gamle dagar, med brygging og baking, kyrkjeferd juledagsmorgon og kveldar ved peisen, fortalt på rim.",
       },
@@ -211,6 +246,7 @@ export const temaer: Tema[] = [
         number: 19,
         title: "Næringslivet",
         slug: "naeringslivet",
+        searchTitle: "Næringslivet i Eivindvik",
         description:
           "Næringslivet i Eivindvik: gardsdrift, landhandel og skysstasjon i Fonnevika, margarinfabrikk, fargeri, P.R. Sandal og Eivindvik meieri.",
       },
@@ -218,6 +254,7 @@ export const temaer: Tema[] = [
         number: 20,
         title: "Ymse",
         slug: "ymse",
+        searchTitle: "Ymse frå Eivindvik",
         description:
           "Ymse frå Eivindvik, mellom anna kristtornen ved gamle kommunehuset som truleg var den største i Skandinavia, og granene som vart planta kring 1870.",
       },
@@ -240,6 +277,7 @@ export const temaer: Tema[] = [
         number: 21,
         title: "Gulatingminne",
         slug: "gulatingminne",
+        searchTitle: "Gulatingminnet og Tusenårsstaden på Flolid",
         description:
           "Hundre år med drøftingar om korleis Gulatinget skulle minnast, fram til Tusenårsstaden på Flolid vart opna i 2005 med skulpturar av Bård Breivik.",
       },
@@ -247,6 +285,7 @@ export const temaer: Tema[] = [
         number: 22,
         title: "Tankar",
         slug: "tankar",
+        searchTitle: "Tankar om Eivindvik",
         description:
           "Magnor Midtun sine tankar om Eivindvik som samlingsstad: bygda i ly av øyar og kollar, offerlunden, heilagdomane og det gamle Gulatinget.",
       },
@@ -294,6 +333,26 @@ export const hero = {
     width: 825,
     height: 222,
   },
+};
+
+export const omEivindvik = {
+  eyebrow: "Om bygda",
+  title: "Eivindvik i Gulen",
+  text: "Eivindvik er ei bygd ved Gulafjorden, like sør for Sognefjorden, og kommunesenteret i Gulen i Vestland. Her ligg Eivindvik kyrkje frå 1863, to gamle steinkrossar og Olavskjelda, og tradisjonen knyter staden til det gamle Gulatinget. Magnor Midtun skreiv ned soga om bygda, og her kan du lese alt han samla.",
+  links: [
+    { href: "/kapittel/gulen-kyrkje", label: "Eivindvik kyrkje (Gulen kyrkje)" },
+    { href: "/kapittel/steinkrossane", label: "Steinkrossane i Eivindvik" },
+    { href: "/kapittel/tingstad", label: "Eivindvik som gamal tingstad" },
+    { href: "/kapittel/namnet", label: "Kvar namnet Eivindvik kjem frå" },
+    { href: "/dikt-og-tekstar/tema/eivindvik", label: "Dikt om Eivindvik" },
+  ] satisfies NavLink[],
+  image: {
+    src: "/archive/kap01/eivindvik-1938-2.jpg",
+    alt: "Eivindvik sett frå Fonnøya i 1938",
+    width: 631,
+    height: 369,
+  },
+  caption: "Eivindvik sett frå Fonnøya i 1938. Foto: Ukjent.",
 };
 
 export const tusenaarsstad = {
@@ -401,6 +460,124 @@ export const writtenWorksPage = {
     "Dikt, prologar, høgtidstekstar, minneord og bankar skrivne av Magnor Midtun om livet og historia i Eivindvik og Gulen.",
   text: "Ei samling dikt og tekstar av Magnor Midtun.",
 };
+
+// A reading list across the collections, with its own page under
+// /dikt-og-tekstar/tema/[slug]. A piece belongs to one theme at most.
+export type DiktTema = {
+  slug: string;
+  title: string;
+  description: string;
+  text: string;
+  // Work id → what the piece is, used in its page title and description
+  // instead of the collection's own label.
+  works: Record<string, string>;
+  link: NavLink;
+};
+
+export const diktTemaer: DiktTema[] = [
+  {
+    slug: "jul",
+    title: "Juledikt og julerim på nynorsk",
+    description:
+      "Juledikt og julerim på nynorsk av Magnor Midtun: advent, juleførebuing, julekveld, juletre og nyttår, frå samlinga hans om Eivindvik i Gulen.",
+    text: "Her er dikta Magnor Midtun skreiv til advent, jul og nyttår. Nokre av dei går til kjende melodiar, og då står tonen ved diktet.",
+    works: {
+      "rim-adventstid": "adventsrim",
+      "hoegtider-juleforebuing": "juledikt",
+      "hoegtider-julerim": "juledikt",
+      "hoegtider-jolebod": "juledikt",
+      "hoegtider-jolekveld": "juledikt",
+      "hoegtider-julenatt": "juledikt",
+      "hoegtider-jul": "juledikt",
+      "hoegtider-joletre": "juledikt",
+      "hoegtider-juleferie": "juledikt",
+      "rim-gamlearet": "nyttårsrim",
+      "rim-ved-arsskiftet": "nyttårsrim",
+    },
+    link: { href: "/kapittel/gamal-julefeiring", label: "Les om gamal julefeiring i Eivindvik" },
+  },
+  {
+    slug: "paaske-og-pinse",
+    title: "Påskedikt og pinsedikt på nynorsk",
+    description:
+      "Påskedikt og pinsedikt på nynorsk av Magnor Midtun, om stille påskekveld, påskemorgon og den fyrste pinsa i Jerusalem.",
+    text: "Tre dikt til påske og pinse. «Påske» kan syngjast til tonen «Namnet Jesus».",
+    works: {
+      "hoegtider-paskefred": "påskedikt",
+      "hoegtider-paske": "påskedikt",
+      "hoegtider-pinse": "pinsedikt",
+    },
+    link: { href: "/kapittel/gamle-skikkar", label: "Les om gamle skikkar i Eivindvik" },
+  },
+  {
+    slug: "aarstidene",
+    title: "Dikt om årstidene på nynorsk",
+    description:
+      "Dikt på nynorsk om vår, sommar, haust og vinter av Magnor Midtun, frå skitur og fuglebrett til vårsol og lauvfall på Vestlandet.",
+    text: "Vêret, fuglane og lyset over fjella går att i mange av rima til Magnor Midtun. Her er dei som handlar om årstidene.",
+    works: {
+      "rim-februarmorgon": "vinterdikt",
+      "rim-vintermorgon": "vinterdikt",
+      "rim-fuglebrettet": "vinterdikt",
+      "rim-fjelltur": "vinterdikt",
+      "rim-etter-ein-skitur": "vinterdikt",
+      "rim-mot-helg": "vinterdikt",
+      "rim-snomoking": "vårdikt",
+      "rim-kjaere-var": "vårdikt",
+      "rim-gragasa": "vårdikt",
+      "rim-ein-sommardag": "sommardikt",
+      "rim-lauvet-fell-ned": "haustdikt",
+      "rim-mot-vinter": "haustdikt",
+    },
+    link: { href: "/kapittel/livet-i-bygda", label: "Les om livet i bygda" },
+  },
+  {
+    slug: "eivindvik",
+    title: "Dikt om Eivindvik og Gulatinget",
+    description:
+      "Dikt og prologar om Eivindvik av Magnor Midtun: kyrkja, Fonnevik, Løypingsåsen, prestegarden, døypefonten og det gamle Gulatinget.",
+    text: "Magnor Midtun skreiv ofte om heimbygda. Her er dikta om stadene og soga i Eivindvik.",
+    works: {
+      "prologar-eivindvik-ar-1000-2000": "prolog",
+      "rim-tradisjonen": "dikt om Eivindvik",
+      "rim-fonnevik": "dikt om Eivindvik",
+      "rim-pa-loypingsasen": "dikt om Eivindvik",
+      "rim-trimpoeng": "dikt om Eivindvik",
+      "rim-granene": "dikt om Eivindvik",
+      "prologar-hotellet": "dikt om Eivindvik",
+      "prologar-doypefonten-fortel": "prolog",
+      "rim-sogeskatt": "dikt om Gulatinget",
+      "prologar-hakon-adelsteinsfostre-i-gula": "prolog om Gulatinget",
+    },
+    link: { href: "/kapittel", label: "Les historia om Eivindvik" },
+  },
+  {
+    slug: "jubileum-og-fest",
+    title: "Prologar til jubileum og fest på nynorsk",
+    description:
+      "Prologar og festdikt på nynorsk av Magnor Midtun, til 100-årsjubileum, 50-årskonfirmantar, basar, opningar og andre tilstellingar.",
+    text: "Magnor Midtun las prolog ved høgtider og tilstellingar. Her er prologane og festdikta han skreiv til jubileum, opningar og stemne.",
+    works: {
+      "prologar-50-arskonfirmantar-i-gulen-kyrkje": "prolog",
+      "prologar-etter-125-arsjubileumet-i-1988": "prolog om kyrkjejubileet",
+      "prologar-eivindvik-ungdomslag-100-ar": "prolog til jubileum",
+      "prologar-gula-skyttarlag-100-ar": "prolog til jubileum",
+      "prologar-gulen-sanitatslag": "prolog til basar",
+      "prologar-gulen-sjukeheim": "prolog til overlevering",
+      "prologar-morsfest": "prolog",
+      "prologar-vatnestemnet": "prolog til slektsstemne",
+      "bankar-gulen-sparebank-100-ar": "dikt til jubileum",
+      "bankar-sparebanken-askvoll-100-ar": "dikt til jubileum",
+      "bankar-sparebanken-gaular-100-ar": "dikt til jubileum",
+      "bankar-innviing-av-nytt-bankhus": "dikt til innviing",
+    },
+    link: { href: "/om-oss", label: "Les meir om Magnor Midtun" },
+  },
+];
+
+export function getDiktTema(workId: string) {
+  return diktTemaer.find((tema) => workId in tema.works);
+}
 
 export type TextSection = {
   title: string;

@@ -7,6 +7,7 @@ import { JsonLd } from "../../components/JsonLd";
 import { KapittelBiletegalleri } from "../../components/KapittelBiletegalleri";
 import { KapittelNav } from "../../components/KapittelNav";
 import { KapittelSidebar } from "../../components/KapittelSidebar";
+import { KapittelSummary } from "../../components/KapittelSummary";
 import { KapittelText } from "../../components/KapittelText";
 import { PageHero } from "../../components/PageHero";
 import { author, hero, readableKapitler, siteName, siteUrl, temaer } from "../../content";
@@ -33,9 +34,10 @@ function findKapittel(slug: string) {
 export async function generateMetadata({ params }: PageProps<"/kapittel/[slug]">): Promise<Metadata> {
   const { kapittel } = findKapittel((await params).slug);
   const url = `/kapittel/${kapittel.slug}`;
+  const title = kapittel.searchTitle ?? kapittel.title;
 
   return {
-    title: kapittel.title,
+    title,
     description: describeKapittel(kapittel),
     alternates: { canonical: url },
     openGraph: {
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/kapittel/[slug]">
       siteName,
       locale: "nn_NO",
       url,
-      title: kapittel.title,
+      title,
       authors: [author],
     },
   };
@@ -69,7 +71,7 @@ export default async function KapittelPage({ params }: PageProps<"/kapittel/[slu
           "@graph": [
             {
               "@type": "Article",
-              headline: kapittel.title,
+              headline: kapittel.searchTitle ?? kapittel.title,
               description: describeKapittel(kapittel),
               inLanguage: "nn",
               url,
@@ -106,6 +108,7 @@ export default async function KapittelPage({ params }: PageProps<"/kapittel/[slu
               <h1>{kapittel.title}</h1>
               <p className="kapittel-author">Av {author}</p>
             </header>
+            {kapittel.summary && <KapittelSummary {...kapittel.summary} />}
             <KapittelBiletegalleri pages={pages} title={kapittel.title} />
             <article>
               <KapittelText pages={pages} title={kapittel.title} sections={sections} leadImageSources={leadImageSources} />

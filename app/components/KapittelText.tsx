@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { type ArchiveBlock, type ArchivePage, getKapittelDikt, type KapittelSection } from "../archive";
+import { type ArchiveBlock, type ArchivePage, getKapittelDikt, isSectionHeading, type KapittelSection } from "../archive";
 import { KapittelDikt } from "./KapittelDikt";
 
 type KapittelTextProps = {
@@ -35,7 +35,7 @@ export function KapittelText({ pages, title, sections, leadImageSources }: Kapit
             const isLead = block === firstParagraph;
             const isLegend = page.slug === "kap03--krossane" && index === 2 && block.type === "paragraph";
             const text = isLegend && block.type === "paragraph"
-              ? block.text.replace(/\u00ad/g, "").replace(legendExcerpt, "").trim()
+              ? block.text.replace(legendExcerpt, "").trim()
               : undefined;
             const renderBlock: ArchiveBlock =
               isLegend && block.type === "paragraph" && text ? { ...block, text } : block;
@@ -93,9 +93,8 @@ function KapittelBlock({ block, title, isLead, leadImageSources, section }: Kapi
   const text = block.text.trim();
   if (!text) return null;
 
-  // The scraped heading levels follow old font sizes, so every real heading
-  // becomes an h2 under the page's only h1, and long "headings" stay paragraphs.
-  if (block.type === "heading" && text.length <= 120) {
+  // Every real heading becomes an h2 under the page's only h1.
+  if (isSectionHeading(block)) {
     if (text.toLowerCase() === title.toLowerCase()) return null;
     return <h2 id={section?.id}>{text}</h2>;
   }

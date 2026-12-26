@@ -39,13 +39,67 @@ async function readJson<T>(file: string): Promise<T> {
   return JSON.parse(await readFile(path.join(archiveDir, file), "utf8")) as T;
 }
 
+// Alternative text for archive images whose own caption is missing or doesn't
+// say what the picture shows.
+const imageAlts: Record<string, string> = {
+  "/archive/kap01/eivindvik-1938-2.jpg": "Eivindvik sett frå Fonnøya i 1938",
+  "/archive/kap01/midtunvaag.jpg": "Midtunvågen i Eivindvik rundt 1958",
+  "/archive/kap01/kyrkja.jpg": "Området ved kyrkja i Eivindvik i år 2000, sett frå Fonnevika",
+  "/archive/kap07/gulen-kyrkje.jpg": "Flyfoto av Gulen kyrkje i Eivindvik frå 1962",
+  "/archive/kap07/interioer.jpg": "Gamalt interiør i Gulen kyrkje i Eivindvik, med det gamle orgelet oppe til høgre",
+  "/archive/kap07/jubileum.jpg": "Kyrkjejubileum i gamal stil ved Prestekaia i Eivindvik",
+  "/archive/kap07/nytt-orgel.jpg": "Det nye orgelet bak i Gulen kyrkje i Eivindvik",
+  "/archive/kap07/kyrkja-inne.jpg": "Magnor Midtun viser rundt inne i Gulen kyrkje i Eivindvik",
+};
+
+// Section titles the old site wrote as plain paragraphs, by page slug and block index.
+const paragraphHeadings: Record<string, number[]> = {
+  "kap07--kyrkja": [31, 58, 69],
+  "kap08--ngadahl": [25, 97],
+  "kap16--krigen": [3, 6, 11, 14, 18, 29, 35, 43, 55, 59],
+  "kap20--ymse": [1, 7, 17, 24, 32, 34, 51, 57, 102, 123],
+};
+
+// The old pages have soft hyphens inside words ("Eivind\u00advik"), which
+// break search and copying.
+function removeSoftHyphens(text: string) {
+  return text.replaceAll("\u00ad", "");
+}
+
+function cleanBlock(block: ArchiveBlock, isHeading: boolean): ArchiveBlock {
+  if (block.type === "image") {
+    return {
+      ...block,
+      alt: imageAlts[block.src] ?? removeSoftHyphens(block.alt),
+      caption: removeSoftHyphens(block.caption),
+    };
+  }
+  const text = removeSoftHyphens(block.text);
+  return isHeading ? { type: "heading", level: 2, text } : { ...block, text };
+}
+
 // Returns the chapter's main page and its sub-pages in manifest order.
 export async function getKapittelPages(kapittelNumber: number) {
   const manifest = await readJson<{ pages: ManifestEntry[] }>("manifest.json");
   const entries = manifest.pages.filter(
     (page) => page.chapterNumber === kapittelNumber,
   );
-  return Promise.all(entries.map((entry) => readJson<ArchivePage>(entry.file)));
+  return Promise.all(
+    entries.map(async (entry): Promise<ArchivePage> => {
+      const page = await readJson<ArchivePage>(entry.file);
+      const headings = paragraphHeadings[page.slug] ?? [];
+      return {
+        ...page,
+        blocks: page.blocks.map((block, index) => cleanBlock(block, headings.includes(index))),
+      };
+    }),
+  );
+}
+
+// The scraped heading levels follow old font sizes, and some long paragraphs
+// were marked as headings. Only short ones are real section titles.
+export function isSectionHeading(block: ArchiveBlock) {
+  return block.type === "heading" && block.text.trim().length <= 120;
 }
 
 export function getFirstImage(pages: ArchivePage[]) {
@@ -90,7 +144,8 @@ export function getKapittelSections(pages: ArchivePage[], title: string) {
       : pages.flatMap((page) =>
           page.blocks.flatMap((block, blockIndex) => {
             if (
-              block.type !== "heading" ||
+              block.type === "image" ||
+              !isSectionHeading(block) ||
               block.text.trim().toLowerCase() === title.trim().toLowerCase()
             ) {
               return [];
@@ -179,9 +234,32 @@ function isDiktTitle(text: string) {
   return text === text.toUpperCase() && /\p{L}/u.test(text);
 }
 
+// Proper names in titles, which are all-caps in the archive.
+const diktTitleNames = [
+  "Adelsteinsfostre",
+  "Askvoll",
+  "Balestrand",
+  "Eivindvik",
+  "Gaular",
+  "Gulen",
+  "Nyhammer",
+  "Randal",
+  "Stendal",
+];
+
+const diktTitles: Record<string, string> = {
+  "Håkon Adelsteinsfostre i gula": "Håkon Adelsteinsfostre i Gula",
+  "Gulen sparebank 100 år": "Gulen Sparebank 100 år",
+  "Eivindvik ungdomslag 100 år": "Eivindvik Ungdomslag 100 år",
+};
+
 function formatDiktTitle(text: string) {
-  const title = text.replace(/\.$/, "").toLowerCase();
-  return title.charAt(0).toUpperCase() + title.slice(1);
+  const lower = text.replace(/\.$/, "").toLowerCase();
+  const title = diktTitleNames.reduce(
+    (current, name) => current.replace(name.toLowerCase(), name),
+    lower.charAt(0).toUpperCase() + lower.slice(1),
+  );
+  return diktTitles[title] ?? title;
 }
 
 const writtenWorkMetadata: Record<string, Record<string, string[]>> = {
@@ -191,8 +269,8 @@ const writtenWorkMetadata: Record<string, Record<string, string[]>> = {
   prologar: {
     "Eivindvik år 1000 – 2000": ["Eivindvik, nyttårsafta 1999."],
     "50-årskonfirmantar i Gulen kyrkje": ["1.9.1996"],
-    "Håkon adelsteinsfostre i gula": ["1997"],
-    "Gulen sanitetslag": ["Basar 13.3.1971."],
+    "Håkon Adelsteinsfostre i Gula": ["(1997)"],
+    "Gulen sanitatslag": ["Basar 13.3.1971."],
     "Gulen sjukeheim": ["Overlevering 1.6.1975."],
     Utvær: ["150504."],
     Vatnestemnet: ["Eivindvik Vertshus 25.5.1985."],
@@ -208,7 +286,7 @@ const writtenWorkMetadata: Record<string, Record<string, string[]>> = {
   },
   bankar: {
     "Funksjonærtreff i Balestrand": ["26.9.1992."],
-    "Innviing av nytt bankhus": ["Bygget vart teke i bruk 11.9.1978."],
+    "Innviing av nytt bankhus": ["(Bygget vart teke i bruk 11.9.1978.)"],
     Fusjonsfest: ["I sparebanken Sogn og Fjordane, 8.4.1988."],
     "Sparebanken Askvoll 100 år": ["24.4.1993."],
     "Sparebanken Gaular 100 år": ["15.2.1994."],
@@ -216,8 +294,9 @@ const writtenWorkMetadata: Record<string, Record<string, string[]>> = {
 };
 
 const metadataDisplayText: Record<string, string> = {
-  "(1997)": "Skrevet i 1997.",
+  "(1997)": "Skriven i 1997.",
   "150504.": "15.05.04.",
+  "(Bygget vart teke i bruk 11.9.1978.)": "Bygget vart teke i bruk 11.9.1978.",
   "Går til tone: “Eg er så glad kvar julekveld”, helst den danske tonen.":
     "Går til tone: «Eg er så glad kvar julekveld», helst den danske tonen.",
   "Eg trur sangen kan gå til tone: «Det lyser i stille grender.» 14.11.1999.":

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getWrittenWorkGroups } from "../archive";
+import { DiktTemaList } from "../components/DiktTemaList";
 import { JsonLd } from "../components/JsonLd";
 import { WrittenWorkList } from "../components/WrittenWorkList";
-import { author, siteName, siteUrl, writtenWorksPage } from "../content";
+import { author, diktTemaer, siteName, siteUrl, writtenWorksPage } from "../content";
 
 export const metadata: Metadata = {
-  title: "Dikt og tekstar",
+  title: writtenWorksPage.title,
   description: writtenWorksPage.description,
   alternates: { canonical: "/dikt-og-tekstar" },
   openGraph: {
@@ -54,6 +55,7 @@ export default async function WrittenWorksPage() {
           Vel eit stykke i lista for å lese det.
         </p>
       </header>
+      <DiktTemaList temaer={diktTemaer} />
       <WrittenWorkList groups={groups} />
     </>
   );
