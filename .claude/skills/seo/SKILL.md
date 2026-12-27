@@ -70,8 +70,9 @@ også navne- og strukturreglene i `webarkitektur`.
   `alt`, så `caption`, så en beskrivende reserve på nynorsk. Bruk aldri tom
   alt-tekst på meningsbærende bilder.
 - Strukturerte data følger mønsteret som finnes: `WebSite` og `CollectionPage`
-  på forsiden, `Article` og `BreadcrumbList` på kapittelsider. Forfatteren er
-  `Person` Magnor Midtun, og `inLanguage` er `"nn"`.
+  på forsiden, `Article` og `BreadcrumbList` på kapittelsider, `AboutPage` på
+  `/om-oss`. Forfatteren er alltid `authorPerson` fra `app/content.ts`, som
+  peker på Wikipedia og Wikidata med `sameAs`. `inLanguage` er `"nn"`.
 
 ## Kontroll før levering
 

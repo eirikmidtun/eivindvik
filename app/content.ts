@@ -5,6 +5,18 @@ export const homeTitle = "Eivindvik i Gulen – historia om bygda";
 export const siteDescription =
   "Lokalhistorisk arkiv om Eivindvik og Gulen: Gulatinget, steinkrossane, Gulen kyrkje, kongevitjingar og minne frå bygda, skrive av Magnor Midtun.";
 
+// Structured data for the author. `sameAs` tells search engines which person this is.
+export const authorPerson = {
+  "@type": "Person",
+  name: author,
+  url: `${siteUrl}/om-oss`,
+  sameAs: [
+    "https://nn.wikipedia.org/wiki/Magnor_Midtun",
+    "https://no.wikipedia.org/wiki/Magnor_Midtun",
+    "https://www.wikidata.org/wiki/Q11987821",
+  ],
+};
+
 export type ImageAsset = {
   src: string;
   alt: string;

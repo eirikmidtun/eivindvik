@@ -4,7 +4,7 @@ import { getWrittenWorkGroups } from "../archive";
 import { DiktTemaList } from "../components/DiktTemaList";
 import { JsonLd } from "../components/JsonLd";
 import { WrittenWorkList } from "../components/WrittenWorkList";
-import { author, diktTemaer, siteName, siteUrl, writtenWorksPage } from "../content";
+import { author, authorPerson, diktTemaer, siteName, siteUrl, writtenWorksPage } from "../content";
 
 export const metadata: Metadata = {
   title: writtenWorksPage.title,
@@ -35,7 +35,7 @@ export default async function WrittenWorksPage() {
           description: writtenWorksPage.description,
           url: `${siteUrl}/dikt-og-tekstar`,
           inLanguage: "nn",
-          author: { "@type": "Person", name: author },
+          author: authorPerson,
           isPartOf: { "@type": "WebSite", name: siteName, url: siteUrl },
         }}
       />

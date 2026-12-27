@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getWrittenWorkGroups } from "../../../archive";
 import { ButtonLink } from "../../../components/ButtonLink";
 import { JsonLd } from "../../../components/JsonLd";
-import { author, type DiktTema, diktTemaer, siteName, siteUrl } from "../../../content";
+import { author, authorPerson, type DiktTema, diktTemaer, siteName, siteUrl } from "../../../content";
 
 export const dynamicParams = false;
 
@@ -65,7 +65,7 @@ export default async function DiktTemaPage({ params }: PageProps<"/dikt-og-tekst
               description: tema.description,
               url,
               inLanguage: "nn",
-              author: { "@type": "Person", name: author },
+              author: authorPerson,
               isPartOf: { "@type": "WebSite", name: siteName, url: siteUrl },
               hasPart: works.map((work) => ({
                 "@type": "CreativeWork",

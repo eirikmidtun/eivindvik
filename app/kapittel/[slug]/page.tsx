@@ -10,7 +10,7 @@ import { KapittelSidebar } from "../../components/KapittelSidebar";
 import { KapittelSummary } from "../../components/KapittelSummary";
 import { KapittelText } from "../../components/KapittelText";
 import { PageHero } from "../../components/PageHero";
-import { author, hero, readableKapitler, siteName, siteUrl, temaer } from "../../content";
+import { author, authorPerson, hero, readableKapitler, siteName, siteUrl, temaer } from "../../content";
 
 export const dynamicParams = false;
 
@@ -76,7 +76,7 @@ export default async function KapittelPage({ params }: PageProps<"/kapittel/[slu
               inLanguage: "nn",
               url,
               image: image ? `${siteUrl}${image.src}` : `${siteUrl}/kapittel/${kapittel.slug}/opengraph-image`,
-              author: { "@type": "Person", name: author },
+              author: authorPerson,
               isPartOf: { "@type": "WebSite", name: siteName, url: siteUrl },
               about: { "@type": "Place", name: "Eivindvik, Gulen" },
             },

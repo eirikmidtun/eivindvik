@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { ButtonLink } from "../components/ButtonLink";
 import { CaptionedImage } from "../components/CaptionedImage";
 import { Footer } from "../components/Footer";
+import { JsonLd } from "../components/JsonLd";
 import { PageHero } from "../components/PageHero";
-import { author, omOssPage, siteName } from "../content";
+import { author, authorPerson, omOssPage, siteName, siteUrl } from "../content";
 
 export const metadata: Metadata = {
   title: `${author} – om forfattaren`,
@@ -23,6 +24,18 @@ export const metadata: Metadata = {
 export default function OmOssPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: `${author} – om forfattaren`,
+          description: omOssPage.description,
+          url: `${siteUrl}/om-oss`,
+          inLanguage: "nn",
+          mainEntity: authorPerson,
+          isPartOf: { "@type": "WebSite", name: siteName, url: siteUrl },
+        }}
+      />
       <main>
         <PageHero image={omOssPage.heroImage} variant="banner" />
         <div className="content-page">

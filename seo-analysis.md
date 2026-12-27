@@ -57,7 +57,24 @@ Dette er ei vurdering, ikkje ei måling.
 2. Be om indeksering i Search Console av `/`, `/kapittel/gulen-kyrkje` og `/dikt-og-tekstar/tema/jul`, og send inn sitemapet på nytt.
 3. Få den gamle heimesida til å sende folk vidare til den nye. Dette er det viktigaste einskildtiltaket.
 4. Få lenkjer frå Gulen kommune, soknet, Lokalhistoriewiki, Kringom, Forfattarar i Sogn og Fjordane og Pilegrimsleden.
-5. Mål i Search Console etter fire og åtte veker. Følg desse søka: eivindvik, eivindvik kyrkje, gulen kyrkje, julerim, juledikt nynorsk.
+5. Få bytt dei gamle lenkjene på Wikipedia (sjå under).
+6. Mål i Search Console etter fire og åtte veker. Følg desse søka: eivindvik, eivindvik kyrkje, gulen kyrkje, julerim, juledikt nynorsk.
+
+### Wikipedia (kontrollert 27. desember 2026)
+
+Magnor Midtun har artikkel på både nynorsk og bokmål. Ingen av dei fem artiklane under lenkjer til den nye nettstaden, men til gamle adresser:
+
+| Artikkel | Gammal lenkje | Ny adresse |
+| --- | --- | --- |
+| nn: Magnor Midtun | `www.enivest.net/~magnor.midtun/Kap17/G-skikkar.htm` | `/` |
+| nn og no: Eivindvik | `www.enivest.net/~magnor.midtun/index.htm` | `/` |
+| nn og no: Eivindvik | `www.enivest.net/~magnor.midtun/Kap02/Namnet.htm` | `/kapittel/namnet` |
+| nn: Gulen kyrkje | `scandion.no/sognogfjordane/gulen/kyrkjer/gulen/1.html` | `/kapittel/gulen-kyrkje` |
+| no: Magnor Midtun | `scandion.no/sognogfjordane/gulen/lokalhistorie/eivindvik/1.html` | `/` |
+
+Over https har `www.enivest.net` eit utgått sertifikat, og sertifikatet til `www.scandion.no` gjeld eit anna domene. Lenkjene bruker http, og det kunne ikkje prøvast herifrå. Wikipedia merkjer eksterne lenkjer med `nofollow`, så nytta er først og fremst lesarar og ei tydeleg kopling mellom Magnor og nettstaden. Endringane bør foreslåast på diskusjonssidene, sidan familien driv nettstaden.
+
+Nettstaden peikar no på Wikipedia og Wikidata frå dei strukturerte dataa om forfattaren (`authorPerson` i `app/content.ts`).
 
 ## Kontroll 22. oktober 2026
 

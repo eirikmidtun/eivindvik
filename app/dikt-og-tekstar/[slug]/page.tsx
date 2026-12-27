@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { type Dikt, type WrittenWorkGroup, getWrittenWork, getWrittenWorkGroups } from "../../archive";
 import { ArrowIcon } from "../../components/ArrowIcon";
 import { JsonLd } from "../../components/JsonLd";
-import { author, getDiktTema, siteName, siteUrl } from "../../content";
+import { author, authorPerson, getDiktTema, siteName, siteUrl } from "../../content";
 
 export const dynamicParams = false;
 
@@ -78,7 +78,7 @@ export default async function WrittenWorkPage({ params }: PageProps<"/dikt-og-te
               description: describeWork(work, group),
               inLanguage: "nn",
               url,
-              author: { "@type": "Person", name: author },
+              author: authorPerson,
               isPartOf: { "@type": "CollectionPage", name: "Dikt og tekstar", url: `${siteUrl}/dikt-og-tekstar` },
             },
             {

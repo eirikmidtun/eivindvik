@@ -10,6 +10,7 @@ import { TusenaarsstadSection } from "./components/TusenaarsstadSection";
 import {
   author,
   authorIntro,
+  authorPerson,
   hero,
   homeTitle,
   kors,
@@ -49,7 +50,7 @@ export default function HomePage() {
               name: siteName,
               url: siteUrl,
               inLanguage: "nn",
-              author: { "@type": "Person", name: author },
+              author: authorPerson,
               about: {
                 "@type": "Place",
                 name: "Eivindvik",
