@@ -58,7 +58,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Der Taufstein in der Kirche",
     searchTitle: "Der Taufstein in der Kirche von Gulen",
     description:
-      "Die Sage vom steinernen Taufstein, den Olav der Heilige hauen ließ, nachdem man dem Bischof das Taufgefäß aus den Händen getreten hatte.",
+      "Die Sage vom Taufstein, den Olav der Heilige aus Stein hauen ließ, nachdem man dem Bischof die Taufschale aus den Händen getreten hatte.",
   },
   5: {
     title: "Die Olavsquelle in Krossteigen",
@@ -78,7 +78,7 @@ const kapittelText: Record<number, KapittelText> = {
       "Die Geschichte der Kirche von Eivindvik, auch Kirche von Gulen genannt: die alte Kirche, der Bau von 1863, Glocken, Altarbild und Orgel.",
     summary: {
       title: "Die Kirche in Kürze",
-      text: "Die Kirche von Eivindvik, auch Kirche von Gulen (Gulen kyrkje) genannt, ist eine Langkirche in Eivindvik in der Gemeinde Gulen. Sie wurde am 13. Dezember 1863 geweiht und steht auf demselben Platz wie die alte Kirche. Baumeister war Ole Syslak aus Lindås. Eine Kirche in Eivindvik wird schon 1327 schriftlich erwähnt. In der Kirche steht der steinerne Taufstein, den die Sage mit Olav dem Heiligen verbindet, und an der Friedhofspforte steht das Olavskreuz. Darunter lesen Sie die ganze Geschichte, wie Magnor Midtun sie aufgeschrieben hat.",
+      text: "Die Kirche von Eivindvik, auch Kirche von Gulen (Gulen kyrkje) genannt, ist eine Langkirche in Eivindvik in der Gemeinde Gulen. Sie wurde am 13. Dezember 1863 geweiht und steht auf demselben Platz wie die alte Kirche. Baumeister war Ole Syslak aus Lindås. Eine Kirche in Eivindvik wird schon 1327 schriftlich erwähnt. In der Kirche steht der aus Stein gehauene Taufstein, den die Sage mit Olav dem Heiligen verbindet, und an der Friedhofspforte steht das Olavskreuz. Darunter lesen Sie die ganze Geschichte, wie Magnor Midtun sie aufgeschrieben hat.",
       links: [
         { href: "/de/kapittel/doeypefonten", label: "Der Taufstein in der Kirche" },
         { href: "/de/kapittel/steinkrossane", label: "Die Steinkreuze in Eivindvik" },
@@ -89,7 +89,7 @@ const kapittelText: Record<number, KapittelText> = {
   8: {
     title: "Propst Niels Griis Alstrup Dahl",
     description:
-      "Propst Niels Griis Alstrup Dahl als Landwirt, Schulmann und Baumeister, und was er für Gesundheit, Flurordnung und Volksbildung in Eivindvik tat.",
+      "Propst Niels Griis Alstrup Dahl als Landwirt, Schulmann und Schöpfer von Werten, und was er für Gesundheit, Flurbereinigung und Volksbildung in Eivindvik tat.",
   },
   9: {
     title: "Eivindvik als Poststation",
@@ -106,7 +106,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Königsbesuche",
     searchTitle: "Königsbesuche in Eivindvik",
     description:
-      "Könige, die Eivindvik besuchten, von Christian V., der hier 1685 zu Mittag aß, bis zu König Håkon VII., der 1936 am Sandalskaien an Land ging.",
+      "Könige, die Eivindvik besuchten, von Christian V., der hier 1685 zu Mittag aß, bis zu König Håkon VII., der 1936 am Sandalskai an Land ging.",
   },
   12: {
     title: "Weitere Besuche",
@@ -141,7 +141,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Alte Bräuche",
     searchTitle: "Alte Bräuche in Eivindvik",
     description:
-      "Alte Bräuche in Eivindvik: Totenwache, Begräbnisse, Hochzeiten, Geburten und Taufen, Konfirmation und andere Traditionen, die in Vergessenheit geraten.",
+      "Alte Bräuche in Eivindvik: Einladungskreise, Begräbnisse, Hochzeiten, Geburten und Taufen, Konfirmation und andere Traditionen, die in Vergessenheit geraten.",
   },
   18: {
     title: "Weihnachten in alter Zeit",
@@ -211,7 +211,7 @@ const diktTemaText: Record<string, DiktTemaText> = {
   aarstidene: {
     title: "Gedichte über die Jahreszeiten in Norwegen",
     description:
-      "Norwegische Gedichte über Frühling, Sommer, Herbst und Winter von Magnor Midtun, von Skitour und Vogelbrett bis zu Frühlingssonne und Laubfall.",
+      "Norwegische Gedichte über Frühling, Sommer, Herbst und Winter von Magnor Midtun, von Skitour und Futterbrett bis zu Frühlingssonne und Laubfall.",
     text: "Das Wetter, die Vögel und das Licht über den Bergen kehren in vielen Gedichten von Magnor Midtun wieder. Hier sind diejenigen über die Jahreszeiten.",
     linkLabel: "Das Leben im Dorf",
   },
@@ -316,11 +316,11 @@ export const deContent: SiteContent = {
     text: "Mehr als hundert Jahre lang diskutierte man, wie an das Gulathing erinnert werden sollte. 1999 wurde das Gulathing zur Jahrtausendstätte von Sogn og Fjordane gewählt, und am 27. August 2005 wurde die Jahrtausendstätte in Flolid eröffnet, mit Steinsäulen und Skulpturen von Bård Breivik. Rund 2.000 Menschen kamen zur Eröffnung, und Magnor Midtun trug einen Prolog vor.",
     verse: [
       "Auf den Wiesen des Gulathings,",
-      "im Schutz von Inseln und runden Hügeln,",
+      "im Schutz von Inseln und runden Kuppen,",
       "wurde eine Demokratie errichtet",
       "von so großem Wert,",
       "dass gelehrte Leute heute sagen,",
-      "hier stand die Wiege der norwegischen Volksherrschaft.",
+      "hier habe die Wiege der norwegischen Volksherrschaft gestanden.",
     ],
     verseSource: "Aus dem Prolog zur Eröffnung der Jahrtausendstätte, 2005 (aus dem Nynorsk übersetzt)",
     link: { href: "/de/kapittel/gulatingminne", label: "Die ganze Geschichte des Gulathing-Denkmals lesen" },
