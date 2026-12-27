@@ -217,6 +217,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .status-page p:not(.eyebrow) { color: var(--muted); }
 .status-button { display: inline-block; margin-top: 8px; padding: 10px 18px; border: 0; border-radius: 3px; background: var(--accent); color: #fff; font-family: var(--font-ui); font-size: 14px; cursor: pointer; }
 .status-button:hover { background: var(--accent-dark); }
+.status-links { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 960px) {
   .tema-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -446,3 +447,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .kapittel-quote { margin: 38px 0 48px; padding-left: 18px; }
   .kapittel-quote p { font-size: 25px; }
 }
+
+.language-switch { display: flex; gap: 4px 20px; }
+.hero-nav .language-switch { flex-basis: 100%; justify-content: center; }
+.hero-nav .language-switch::before { display: none; }
+.hero-nav .language-switch a, .footer-nav .language-switch a { color: var(--accent); }
+@media (max-width: 860px) {
+  .hero-nav .language-switch { flex-basis: auto; gap: 4px 16px; }
+  /* The menu wraps onto more lines here, so the banner stays light further down. */
+  .page-hero-banner::before { background: linear-gradient(180deg, rgb(245 242 234 / 94%) 0%, rgb(245 242 234 / 84%) 62%, rgb(245 242 234 / 0%) 100%); }
+}
+.translation-note { max-width: 760px; margin: 0 0 28px; padding: 12px 16px; border-left: 2px solid var(--accent); background: var(--paper); color: var(--muted); font-family: var(--font-ui); font-size: 13px; line-height: 1.5; }
+.translation-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
