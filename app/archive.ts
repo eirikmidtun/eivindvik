@@ -256,6 +256,9 @@ type KapittelDiktRange = Omit<KapittelDikt, "pageSlug" | "stanzas" | "title" | "
   // Number of lines in each stanza. The scraper drops stanza breaks, so the
   // whole poem is one stanza unless this is given.
   stanzaLengths?: number[];
+  // The old site set the poem in two columns, which the scraper read row by
+  // row: every other line belongs to the right column.
+  hasTwoColumns?: true;
 };
 
 // Poems quoted inside chapter text, by page slug and block range (inclusive).
@@ -273,18 +276,30 @@ const kapittelDikt: Record<string, KapittelDiktRange[]> = {
       },
     },
   ],
+  "kap08--ngadahl": [
+    { firstBlock: 47, lastBlock: 94, hasTwoColumns: true, stanzaLengths: [6, 6, 6, 6, 6, 6, 6, 6] },
+  ],
+  "kap12--a-vitjingar": [
+    { firstBlock: 6, lastBlock: 53, hasTwoColumns: true, stanzaLengths: [6, 6, 6, 6, 6, 6, 6, 6] },
+  ],
+  "kap14--a-hendingar": [
+    { firstBlock: 31, lastBlock: 78, hasTwoColumns: true, stanzaLengths: [8, 8, 8, 8, 8, 8] },
+  ],
 };
 
 export function getKapittelDikt(pages: ArchivePage[]): KapittelDikt[] {
   return pages.flatMap((page) =>
-    (kapittelDikt[page.slug] ?? []).map(({ stanzaLengths, title, source, ...range }) => {
-      const lines = page.blocks
+    (kapittelDikt[page.slug] ?? []).map(({ stanzaLengths, hasTwoColumns, title, source, ...range }) => {
+      const scrapedLines = page.blocks
         .slice(range.firstBlock, range.lastBlock + 1)
         .flatMap((block) =>
           block.type === "paragraph" && block.text.trim()
             ? [block.text.trim()]
             : [],
         );
+      const lines = hasTwoColumns
+        ? [0, 1].flatMap((column) => scrapedLines.filter((_, index) => index % 2 === column))
+        : scrapedLines;
       const stanzas: string[][] = [];
       let start = 0;
       for (const length of stanzaLengths ?? [lines.length]) {
