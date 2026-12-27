@@ -52,13 +52,13 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Die Steinkreuze",
     searchTitle: "Die Steinkreuze in Eivindvik",
     description:
-      "Die zwei Steinkreuze in Eivindvik, das Olavskreuz am Friedhofstor und das Kreuz in Krossteigen, und die Sagen um Olav den Heiligen.",
+      "Die zwei Steinkreuze in Eivindvik, das Olavskreuz an der Friedhofspforte und das Kreuz in Krossteigen, und die Sagen um Olav den Heiligen.",
   },
   4: {
     title: "Der Taufstein in der Kirche",
     searchTitle: "Der Taufstein in der Kirche von Gulen",
     description:
-      "Die Sage vom steinernen Taufbecken, das Olav der Heilige hauen ließ, nachdem man dem Bischof das Taufgefäß aus den Händen getreten hatte.",
+      "Die Sage vom steinernen Taufstein, den Olav der Heilige hauen ließ, nachdem man dem Bischof das Taufgefäß aus den Händen getreten hatte.",
   },
   5: {
     title: "Die Olavsquelle in Krossteigen",
@@ -78,7 +78,7 @@ const kapittelText: Record<number, KapittelText> = {
       "Die Geschichte der Kirche von Eivindvik, auch Kirche von Gulen genannt: die alte Kirche, der Bau von 1863, Glocken, Altarbild und Orgel.",
     summary: {
       title: "Die Kirche in Kürze",
-      text: "Die Kirche von Eivindvik, auch Kirche von Gulen (Gulen kyrkje) genannt, ist eine Langkirche in Eivindvik in der Gemeinde Gulen. Sie wurde am 13. Dezember 1863 geweiht und steht auf demselben Platz wie die alte Kirche. Baumeister war Ole Syslak aus Lindås. Eine Kirche in Eivindvik wird schon 1327 schriftlich erwähnt. In der Kirche steht der steinerne Taufstein, den die Sage mit Olav dem Heiligen verbindet, und am Friedhofstor steht das Olavskreuz. Darunter lesen Sie die ganze Geschichte, wie Magnor Midtun sie aufgeschrieben hat.",
+      text: "Die Kirche von Eivindvik, auch Kirche von Gulen (Gulen kyrkje) genannt, ist eine Langkirche in Eivindvik in der Gemeinde Gulen. Sie wurde am 13. Dezember 1863 geweiht und steht auf demselben Platz wie die alte Kirche. Baumeister war Ole Syslak aus Lindås. Eine Kirche in Eivindvik wird schon 1327 schriftlich erwähnt. In der Kirche steht der steinerne Taufstein, den die Sage mit Olav dem Heiligen verbindet, und an der Friedhofspforte steht das Olavskreuz. Darunter lesen Sie die ganze Geschichte, wie Magnor Midtun sie aufgeschrieben hat.",
       links: [
         { href: "/de/kapittel/doeypefonten", label: "Der Taufstein in der Kirche" },
         { href: "/de/kapittel/steinkrossane", label: "Die Steinkreuze in Eivindvik" },
@@ -333,14 +333,14 @@ export const deContent: SiteContent = {
   korsIntro: {
     eyebrow: "Zeichen in der Landschaft",
     title: "Die zwei Kreuze",
-    text: "Die Steinkreuze sind die bekanntesten Denkmäler in Eivindvik. Das eine steht am Friedhofstor, das andere in Krossteigen, nahe der alten heiligen Quelle. Man nennt sie gern das keltische und das anglische Kreuz, und ihre Formen deuten auf Verbindungen zu den Britischen Inseln hin.\n\nSchriftliche Quellen erwähnen hier schon 1626 zwei Kreuze, aber wir wissen nicht sicher, wer sie errichtet hat oder wie alt sie sind. Die Überlieferung verbindet sie mit dem Übergang zum Christentum und mit Versammlungen bei Kirche und Thing.",
+    text: "Die Steinkreuze sind die bekanntesten Denkmäler in Eivindvik. Das eine steht an der Friedhofspforte, das andere in Krossteigen, nahe der alten heiligen Quelle. Man nennt sie gern das keltische und das anglische Kreuz, und ihre Formen deuten auf Verbindungen zu den Britischen Inseln hin.\n\nSchriftliche Quellen erwähnen hier schon 1626 zwei Kreuze, aber wir wissen nicht sicher, wer sie errichtet hat oder wie alt sie sind. Die Überlieferung verbindet sie mit dem Übergang zum Christentum und mit Versammlungen bei Kirche und Thing.",
     link: { href: "/de/kapittel/steinkrossane", label: "Mehr über die Kreuze lesen" },
   },
   kors: [
     {
       title: "Das Olavskreuz",
-      text: "Das keltische Kreuz steht vor dem Friedhofstor. Der Sage nach ließ Olav der Heilige es errichten.",
-      image: { ...nnContent.kors[0].image, alt: "Das keltische Steinkreuz, das Olavskreuz, vor dem Friedhofstor" },
+      text: "Das keltische Kreuz steht vor der Friedhofspforte. Der Sage nach ließ Olav der Heilige es errichten.",
+      image: { ...nnContent.kors[0].image, alt: "Das keltische Steinkreuz, das Olavskreuz, vor der Friedhofspforte" },
     },
     {
       title: "Das Kreuz in Krossteigen",

@@ -509,7 +509,7 @@ const writtenWorkGroups = [
   {
     id: "hoegtider",
     title: { nn: "Høgtider", en: "Holy days", de: "Festtage" },
-    label: { nn: "høgtidsdikt", en: "holiday poem", de: "Festtagsgedicht" },
+    label: { nn: "høgtidsdikt", en: "festival poem", de: "Festtagsgedicht" },
     chapter: 25,
     indexPage: "",
     marker: "HØGTIDER",

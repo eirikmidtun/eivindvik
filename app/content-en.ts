@@ -46,7 +46,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "The name",
     searchTitle: "The name Eivindvik – origin and spellings",
     description:
-      "Where does the name Eivindvik come from? On spellings from Øyuindarviik to Evenvik, and readings such as the bay sheltered by islands.",
+      "Where does the name Eivindvik come from? Spellings from Øyuindarviik to Evenvik, and readings such as the bay sheltered by islands and the oath plain.",
   },
   3: {
     title: "The stone crosses",
@@ -58,7 +58,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "The baptismal font in the church",
     searchTitle: "The baptismal font in Gulen church",
     description:
-      "The legend of the stone font St Olav had carved when the people of Sogn knocked the font from the bishop's hands, and where the stone has stood since.",
+      "The legend of the stone font St Olav had carved when the people of Sogn kicked the basin from the bishop's hands, and where the stone has stood since.",
   },
   5: {
     title: "St Olav's spring at Krossteigen",
@@ -69,7 +69,7 @@ const kapittelText: Record<number, KapittelText> = {
   6: {
     title: "Eivindvik as an ancient assembly site",
     description:
-      "What the sources say about Eivindvik as the old site of the Gulating, with the records of Dahl and Furnæs, troubled times and the most important thing.",
+      "What the sources say about Eivindvik as the old site of the Gulating, with the records of Dahl and Furnæs, troubled times and the most important assembly.",
   },
   7: {
     title: "Gulen church",
@@ -78,7 +78,7 @@ const kapittelText: Record<number, KapittelText> = {
       "The story of Eivindvik church, also called Gulen church: the old church, the church of 1863, its furnishings, bells, altarpiece and new organ.",
     summary: {
       title: "The church in brief",
-      text: "Eivindvik church, also called Gulen church, is a nave church in Eivindvik in Gulen. It was consecrated on 13 December 1863 and stands on the same site as the old church. The master builder was Ole Syslak from Lindås. A church in Eivindvik is mentioned in writing as early as 1327. Inside the church is the stone font that legend links to St Olav, and the Olav cross stands by the churchyard gate. Below you can read the whole story as Magnor Midtun wrote it.",
+      text: "Eivindvik church, also called Gulen church, is a long church in Eivindvik in Gulen. It was consecrated on 13 December 1863 and stands on the same site as the old church. The master builder was Ole Syslak from Lindås. A church in Eivindvik is mentioned in writing as early as 1327. Inside the church is the stone font that legend links to St Olav, and the Olav cross stands by the churchyard gate. Below you can read the whole story as Magnor Midtun wrote it.",
       links: [
         { href: "/en/kapittel/doeypefonten", label: "The baptismal font in the church" },
         { href: "/en/kapittel/steinkrossane", label: "The stone crosses in Eivindvik" },
@@ -89,7 +89,7 @@ const kapittelText: Record<number, KapittelText> = {
   8: {
     title: "Dean Niels Griis Alstrup Dahl",
     description:
-      "Dean Niels Griis Alstrup Dahl as farmer, schoolman and builder, and all he did for health, land reform and popular education in Eivindvik.",
+      "Dean Niels Griis Alstrup Dahl as farmer, educator and creator of value, and all he did for health, land consolidation and popular education in Eivindvik.",
   },
   9: {
     title: "Eivindvik as a postal station",
@@ -112,7 +112,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Other visitors",
     searchTitle: "Famous visitors to Eivindvik",
     description:
-      "Famous guests in Eivindvik: Henrik Wergeland, Ivar Aasen, P. Chr. Asbjørnsen, the Shetland men, Berge Viking, the training ship Sørlandet and Ragnar Thorseth.",
+      "Famous guests in Eivindvik: Henrik Wergeland, Ivar Aasen, P. Chr. Asbjørnsen, the Shetland voyagers, Berge Viking, the ship Sørlandet and Ragnar Thorseth.",
   },
   13: {
     title: "Change of name – from Evenvik to Gulen",
@@ -141,7 +141,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Old customs",
     searchTitle: "Old customs in Eivindvik",
     description:
-      "Old customs in Eivindvik: wakes, funerals, weddings, births and christenings, confirmation and other traditions that are fading from memory.",
+      "Old customs in Eivindvik: invitation circles, funerals, weddings, births and christenings, confirmation and other traditions fading from memory.",
   },
   18: {
     title: "Christmas in the old days",
@@ -153,7 +153,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Trade and industry",
     searchTitle: "Trade and industry in Eivindvik",
     description:
-      "Trade and industry in Eivindvik: farming, the general store and coaching inn at Fonnevika, a margarine factory, a dye works, P.R. Sandal and the dairy.",
+      "Trade and industry in Eivindvik: farming, the general store and posting station at Fonnevika, a margarine factory, a dye works, P.R. Sandal and the dairy.",
   },
   20: {
     title: "Miscellany",
@@ -171,7 +171,7 @@ const kapittelText: Record<number, KapittelText> = {
     title: "Reflections",
     searchTitle: "Reflections on Eivindvik",
     description:
-      "Magnor Midtun's reflections on Eivindvik as a gathering place: the village sheltered by islands and hills, the sacrificial grove and the old Gulating.",
+      "Magnor Midtun's thoughts on Eivindvik as a gathering place: the village sheltered by islands and hills, the sacrificial grove, the sanctuaries and the Gulating.",
   },
   23: { title: "Prologues" },
   24: { title: "Verses" },
@@ -198,14 +198,14 @@ const diktTemaText: Record<string, DiktTemaText> = {
     title: "Norwegian Christmas poems in English",
     description:
       "Norwegian Christmas poems by Magnor Midtun in English translation: Advent, Christmas Eve, the Christmas tree and New Year in a west coast village.",
-    text: "Here are the poems Magnor Midtun wrote for Advent, Christmas and New Year. Some of them go to well-known melodies, and the tune is then given beside the poem.",
+    text: "Here are the poems Magnor Midtun wrote for Advent, Christmas and New Year. Some of them can be sung to well-known tunes, and the tune is then named beside the poem.",
     linkLabel: "Read about Christmas in the old days in Eivindvik",
   },
   "paaske-og-pinse": {
     title: "Norwegian poems for Easter and Whitsun",
     description:
       "Poems for Easter and Whitsun by Magnor Midtun, translated from Nynorsk: a quiet Easter evening, Easter morning and the first Whitsun in Jerusalem.",
-    text: "Three poems for Easter and Whitsun. One of the Easter poems can be sung to the tune “Namnet Jesus”.",
+    text: "Three poems for Easter and Whitsun. “Easter” can be sung to the tune “Namnet Jesus”.",
     linkLabel: "Read about old customs in Eivindvik",
   },
   aarstidene: {
@@ -244,7 +244,7 @@ const diktTemaer = translateDiktTemaer("en", diktTemaText, {
   "dikt om Eivindvik": "poem about Eivindvik",
   "dikt om Gulatinget": "poem about the Gulating",
   "dikt til jubileum": "anniversary poem",
-  "dikt til innviing": "opening poem",
+  "dikt til innviing": "poem for an opening",
   prolog: "prologue",
   "prolog om Gulatinget": "prologue about the Gulating",
   "prolog om kyrkjejubileet": "prologue on the church anniversary",
@@ -378,7 +378,7 @@ export const enContent: SiteContent = {
     eyebrow: "Poems and texts",
     title: "Poems and texts by Magnor Midtun",
     description:
-      "Poems, prologues, holiday verses, memorial tributes and bank texts written by Magnor Midtun about life and history in Eivindvik and Gulen.",
+      "Poems, prologues, festival verses, memorial tributes and bank texts written by Magnor Midtun about life and history in Eivindvik and Gulen.",
     text: "A collection of poems and texts by Magnor Midtun.",
   },
   diktTemaer,

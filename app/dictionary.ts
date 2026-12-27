@@ -125,7 +125,7 @@ const en: Dictionary = {
     title: "Poems and texts",
     home: "Home",
     eyebrow: "Local history texts",
-    intro: "Poems, prologues, holiday verses, memorial tributes and bank texts from Eivindvik and Gulen. Choose a piece from the list to read it.",
+    intro: "Poems, prologues, festival verses, memorial tributes and bank texts from Eivindvik and Gulen. Choose a piece from the list to read it.",
     sidebarLabel: "Contents of the collection",
     collection: "The collection",
     explore: "Explore the collection",
