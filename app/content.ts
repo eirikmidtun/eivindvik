@@ -485,7 +485,7 @@ export type DiktTema = {
   title: string;
   description: string;
   text: string;
-  // Work id → what the piece is, used in its page title and description
+  // Work id → what the piece is, used in its page description
   // instead of the collection's own label.
   works: Record<string, string>;
   link: NavLink;

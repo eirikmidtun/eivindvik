@@ -32,7 +32,8 @@ export default async function WrittenWorksLayout({ children, params }: LayoutPro
     <>
       <main>
         <PageHero image={writtenWorksPage.heroImage} variant="banner" />
-        <div className="written-layout">
+        {/* Search engines show the meta description instead of lines from the poems. The text is still indexed. */}
+        <div className="written-layout" data-nosnippet="">
           <aside className="written-sidebar" aria-label={ui.writtenWorks.sidebarLabel}>
             <div className="written-sidebar-inner">
               <p className="eyebrow">{ui.writtenWorks.collection}</p>

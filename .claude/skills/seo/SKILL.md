@@ -55,6 +55,10 @@ strukturreglene i `webarkitektur`.
 - Beskrivelser er 110–160 tegn på sidens språk og skal beskrive innholdet på
   siden. Har siden ikke et egnet tekstavsnitt, bruker du en skrevet reserve
   slik `describeKapittel` i `app/dictionary.ts` gjør.
+- Dikt og tekster er unntaket: søketreffet skal være kort. Tittelen er bare navnet
+  på diktet, og beskrivelsen er én setning («Juledikt av Magnor Midtun.») fra
+  `describeWork`. `data-nosnippet` på `.written-layout` hindrer at Google viser
+  diktlinjer i stedet. Google leser attributtet bare på `div`, `span` og `section`.
 - Bruk filkonvensjonen `opengraph-image.tsx` med `OgCard` for delingsbilete.
   Ikke bruk de små arkivbildene som `og:image`. De er for lave til store kort.
 

@@ -28,19 +28,10 @@ function labelWork(locale: Locale, work: Dikt, group: WrittenWorkGroup) {
   return findDiktTema(getContent(locale).diktTemaer, work.id)?.works[work.id] ?? group.label;
 }
 
-function titleWork(locale: Locale, work: Dikt, group: WrittenWorkGroup) {
-  return getDictionary(locale).writtenWorks.workTitle(work.title, labelWork(locale, work, group));
-}
-
-// The opening lines, cut at a word so the whole description stays under 160 characters.
+// One short sentence, such as "Juledikt av Magnor Midtun." The title is already in the page title.
 function describeWork(locale: Locale, work: Dikt, group: WrittenWorkGroup) {
-  const { describeIntro, quoteEnd } = getDictionary(locale).writtenWorks;
   const label = labelWork(locale, work, group);
-  const intro = describeIntro(label.charAt(0).toUpperCase() + label.slice(1));
-  const excerpt = work.lines.join(" / ");
-  const room = 156 - intro.length;
-  if (excerpt.length <= room) return `${intro}${excerpt}${quoteEnd}`;
-  return `${intro}${excerpt.slice(0, excerpt.lastIndexOf(" ", room - 2))} …${quoteEnd}`;
+  return getDictionary(locale).writtenWorks.describeWork(label.charAt(0).toUpperCase() + label.slice(1));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/dikt-og-tekstar/[slug]">): Promise<Metadata> {
@@ -49,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/dikt-og-te
   const { work, group } = await findWork(locale, slug);
 
   return pageMetadata(locale, `/dikt-og-tekstar/${work.id}`, {
-    title: titleWork(locale, work, group),
+    title: work.title,
     description: describeWork(locale, work, group),
     type: "article",
   });
